@@ -16,6 +16,15 @@ jobs:
       - name: Build application
         run: echo "Building application"
 
+      - name: Create build file
+        run: echo "This is my build output" > app.zip
+	
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: my-app
+          path: app.zip
+
   test:
     needs: build
     runs-on: ubuntu-latest
@@ -23,6 +32,12 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+
+      - name: Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: my-app
+
 
       - name: Set up Python
         uses: actions/setup-python@v5
