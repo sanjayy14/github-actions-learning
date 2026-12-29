@@ -48,3 +48,7 @@ jobs:
 
       - name: Run tests
         run: pytest
+      
+      - name: Main branch message
+        if: github.ref == 'refs/heads/main'
+        run: echo "This is the main branch"
