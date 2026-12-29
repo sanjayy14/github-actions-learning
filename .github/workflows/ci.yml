@@ -18,7 +18,7 @@ jobs:
 
       - name: Create build file
         run: echo "This is my build output" > app.zip
-	
+
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
@@ -37,7 +37,6 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: my-app
-
 
       - name: Set up Python
         uses: actions/setup-python@v5
