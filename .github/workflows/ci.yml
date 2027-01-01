@@ -34,6 +34,9 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
+      - name: Show branch information
+        run: echo "Branch ref is ${{ github.ref }}"
+
       - name: Download build artifact
         uses: actions/download-artifact@v4
         with:
