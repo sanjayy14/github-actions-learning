@@ -37,6 +37,9 @@ jobs:
       - name: Show branch information
         run: echo "Branch ref is ${{ github.ref }}"
 
+      - name: Show commit SHA
+        run: echo "Commit SHA is ${{ github.sha }}"
+
       - name: Download build artifact
         uses: actions/download-artifact@v4
         with:
