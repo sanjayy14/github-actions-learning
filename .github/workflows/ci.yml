@@ -40,6 +40,9 @@ jobs:
       - name: Show commit SHA
         run: echo "Commit SHA is ${{ github.sha }}"
 
+      - name: Test GitHub secret
+        run: echo "Secret value is ${{ secrets.MY_SECRET }}"
+
       - name: Download build artifact
         uses: actions/download-artifact@v4
         with:
